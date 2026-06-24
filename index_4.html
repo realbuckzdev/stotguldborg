@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Guldborg — Smid en skilling i borgen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --vault:#100c06;
+    --surface:#1b140c;
+    --surface-2:#221a0f;
+    --gold:#f0c75e;
+    --gold-deep:#b8862e;
+    --shine:#fff3ce;
+    --ivory:#efe7d6;
+    --muted:#9c8e6e;
+    --line:rgba(240,199,94,.18);
+    --line-strong:rgba(240,199,94,.4);
+    --live:#e5533d;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  html{scroll-behavior:smooth}
+
+  body{
+    background:
+      radial-gradient(900px 600px at 50% -8%, rgba(240,199,94,.10), transparent 60%),
+      radial-gradient(700px 500px at 90% 110%, rgba(184,134,46,.08), transparent 60%),
+      var(--vault);
+    color:var(--ivory);
+    font-family:'Space Grotesk',system-ui,sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+    overflow-x:hidden;
+  }
+
+  .wrap{max-width:920px;margin:0 auto;padding:0 22px}
+
+  .eyebrow{
+    font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold-deep);font-weight:600;
+  }
+
+  /* ---------- top bar ---------- */
+  .topbar{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 0;
+  }
+  .brandmark{
+    font-family:'Cinzel',serif;font-weight:700;letter-spacing:.16em;
+    font-size:.95rem;color:var(--gold);text-decoration:none;
+  }
+  .live-pill{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--line);border-radius:999px;
+    padding:7px 14px;font-size:.78rem;color:var(--muted);
+    background:rgba(27,20,12,.6);backdrop-filter:blur(6px);
+  }
+  .live-dot{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+  .live-pill.is-live{color:var(--gold);border-color:var(--line-strong)}
+  .live-pill.is-live .live-dot{background:var(--live);box-shadow:0 0 0 0 rgba(229,83,61,.6);animation:pulse 1.8s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(229,83,61,.55)}70%{box-shadow:0 0 0 9px rgba(229,83,61,0)}100%{box-shadow:0 0 0 0 rgba(229,83,61,0)}}
+
+  /* ---------- hero ---------- */
+  .hero{text-align:center;padding:34px 0 18px}
+  .crest{width:148px;height:148px;margin:0 auto 26px;display:block;filter:drop-shadow(0 10px 30px rgba(240,199,94,.18))}
+  .crest .shine{
+    transform:translateX(-220px) skewX(-18deg);
+    animation:sweep 4.5s ease-in-out 1.2s infinite;
+  }
+  @keyframes sweep{
+    0%{transform:translateX(-220px) skewX(-18deg);opacity:0}
+    18%{opacity:.85}
+    40%{transform:translateX(220px) skewX(-18deg);opacity:0}
+    100%{transform:translateX(220px) skewX(-18deg);opacity:0}
+  }
+
+  .wordmark{
+    font-family:'Cinzel',serif;font-weight:900;
+    font-size:clamp(3rem,13vw,7rem);line-height:.95;letter-spacing:.1em;
+    background:linear-gradient(160deg,var(--shine),var(--gold) 42%,var(--gold-deep));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin-bottom:18px;
+  }
+  .wordmark span{display:inline-block;opacity:0;transform:translateY(18px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  .tagline{
+    max-width:520px;margin:0 auto 30px;color:var(--ivory);
+    font-size:1.08rem;opacity:.92;
+  }
+
+  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:1rem;
+    border-radius:12px;padding:15px 26px;cursor:pointer;text-decoration:none;
+    display:inline-flex;align-items:center;gap:10px;border:1px solid transparent;
+    transition:transform .15s ease,box-shadow .25s ease,background .2s ease;
+  }
+  .btn-gold{
+    color:#15100a;position:relative;overflow:hidden;
+    background:linear-gradient(135deg,var(--shine),var(--gold) 45%,var(--gold-deep));
+    box-shadow:0 8px 24px rgba(240,199,94,.22);
+  }
+  .btn-gold::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.55) 50%,transparent 70%);
+    transform:translateX(-160%);transition:transform .7s ease;
+  }
+  .btn-gold:hover{transform:translateY(-2px)}
+  .btn-gold:hover::after{transform:translateX(160%)}
+  .btn-ghost{color:var(--gold);border-color:var(--line-strong);background:rgba(27,20,12,.5)}
+  .btn-ghost:hover{transform:translateY(-2px);border-color:var(--gold);background:rgba(34,26,15,.7)}
+
+  /* ---------- sections ---------- */
+  section.block{padding:46px 0}
+  .seal{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+  .seal h2{font-family:'Cinzel',serif;font-weight:700;font-size:1.5rem;color:var(--gold);letter-spacing:.04em;white-space:nowrap}
+  .seal .rule{height:1px;flex:1;background:linear-gradient(90deg,var(--line-strong),transparent)}
+
+  /* ---------- treasury / donation ---------- */
+  .treasury{
+    background:
+      radial-gradient(500px 240px at 50% 0,rgba(240,199,94,.08),transparent 70%),
+      var(--surface);
+    border:1px solid var(--line);border-radius:20px;
+    padding:30px 26px;position:relative;overflow:hidden;
+  }
+  .treasury::before{
+    content:"";position:absolute;top:0;left:0;right:0;height:2px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent);
+    opacity:.6;
+  }
+  .treasury .lead{color:var(--muted);margin-bottom:22px;max-width:440px}
+
+  .chips{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:20px}
+  .chip{
+    border:1px solid var(--line-strong);background:var(--surface-2);
+    border-radius:14px;padding:14px 8px;min-width:78px;flex:1 1 78px;
+    cursor:pointer;text-align:center;color:var(--ivory);
+    transition:transform .14s ease,background .2s ease,border-color .2s ease;
+  }
+  .chip:hover{transform:translateY(-2px);border-color:var(--gold)}
+  .chip .amt{font-family:'Cinzel',serif;font-weight:700;font-size:1.5rem;display:block;line-height:1.1}
+  .chip .cur{font-size:.7rem;color:var(--muted);letter-spacing:.12em}
+  .chip.active{
+    background:linear-gradient(135deg,var(--shine),var(--gold) 50%,var(--gold-deep));
+    border-color:var(--gold);color:#15100a;
+  }
+  .chip.active .cur{color:#3a2c10}
+
+  .custom-amt{display:none;margin-bottom:20px}
+  .custom-amt.show{display:block}
+  .field-label{font-size:.78rem;color:var(--muted);letter-spacing:.06em;display:block;margin-bottom:7px}
+  input.txt{
+    width:100%;background:var(--surface-2);border:1px solid var(--line-strong);
+    border-radius:12px;padding:14px 16px;color:var(--ivory);font:inherit;font-size:1rem;
+    transition:border-color .2s ease;
+  }
+  input.txt:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(240,199,94,.12)}
+  input.txt::placeholder{color:#6f6450}
+
+  .msg-field{margin-bottom:22px}
+
+  .send-row{display:flex;flex-direction:column;gap:14px}
+  .btn-send{width:100%;justify-content:center;font-size:1.05rem;padding:16px}
+  .mp-fallback{font-size:.82rem;color:var(--muted);text-align:center}
+  .mp-fallback b{color:var(--gold);font-weight:600}
+
+  .alt-pay{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;justify-content:center}
+  .alt-pay a{
+    font-size:.85rem;color:var(--muted);text-decoration:none;
+    border:1px solid var(--line);border-radius:10px;padding:9px 16px;
+    transition:color .2s ease,border-color .2s ease;
+  }
+  .alt-pay a:hover{color:var(--gold);border-color:var(--line-strong)}
+
+  /* ---------- shop ---------- */
+  .shop-card{
+    display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;
+    text-decoration:none;color:var(--ivory);
+    background:linear-gradient(120deg,rgba(240,199,94,.06),transparent 60%),var(--surface);
+    border:1px solid var(--line);border-radius:18px;padding:26px 28px;
+    transition:transform .15s ease,border-color .2s ease;
+  }
+  .shop-card:hover{transform:translateY(-2px);border-color:var(--gold)}
+  .shop-text h3{font-family:'Cinzel',serif;font-weight:700;color:var(--gold);font-size:1.4rem;margin:6px 0 8px}
+  .shop-text p{color:var(--muted);max-width:460px;font-size:.96rem}
+  .shop-go{
+    flex:none;font-weight:600;color:#15100a;white-space:nowrap;
+    background:linear-gradient(135deg,var(--shine),var(--gold) 45%,var(--gold-deep));
+    border-radius:12px;padding:14px 22px;
+  }
+  @media (max-width:560px){.shop-go{width:100%;text-align:center}}
+
+  /* ---------- video ---------- */
+  .video-frame{
+    position:relative;width:100%;aspect-ratio:16/9;border-radius:16px;overflow:hidden;
+    border:1px solid var(--line);background:var(--surface);
+  }
+  .video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .video-empty{display:flex;align-items:center;justify-content:center;height:100%;color:var(--muted);text-align:center;padding:20px;font-size:.92rem}
+
+  /* ---------- socials ---------- */
+  .socials{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+  .social{
+    display:flex;align-items:center;gap:12px;text-decoration:none;
+    border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+    background:var(--surface);color:var(--ivory);
+    transition:transform .15s ease,border-color .2s ease,background .2s ease;
+  }
+  .social:hover{transform:translateY(-2px);border-color:var(--gold);background:var(--surface-2)}
+  .social .ic{width:9px;height:9px;border-radius:50%;background:var(--gold);flex:none}
+  .social .nm{font-weight:600;font-size:.95rem}
+  .social .hd{font-size:.72rem;color:var(--muted)}
+
+  /* ---------- footer ---------- */
+  .foot{text-align:center;padding:54px 0 40px;color:var(--muted);font-size:.82rem}
+  .foot .mark{font-family:'Cinzel',serif;color:var(--gold);letter-spacing:.18em;font-size:.9rem;margin-bottom:8px}
+
+  @media (max-width:560px){
+    .chip{min-width:62px;flex:1 1 62px;padding:12px 4px}
+    .chip .amt{font-size:1.25rem}
+    .btn{width:100%;justify-content:center}
+    .cta-row{flex-direction:column}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .crest .shine,.wordmark span,.live-pill.is-live .live-dot{animation:none}
+    .wordmark span{opacity:1;transform:none}
+    .btn,.chip,.social{transition:none}
+  }
+</style>
+</head>
+<body>
+
+  <div class="wrap">
+    <header class="topbar">
+      <a href="#" class="brandmark">GULDBORG</a>
+      <span class="live-pill" id="livePill">
+        <span class="live-dot" id="liveDot"></span>
+        <span id="liveText">Offline</span>
+      </span>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero">
+      <svg class="crest" viewBox="0 0 200 200" aria-hidden="true">
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#fff3ce"/>
+            <stop offset=".45" stop-color="#f0c75e"/>
+            <stop offset="1" stop-color="#b8862e"/>
+          </linearGradient>
+          <clipPath id="coinClip"><circle cx="100" cy="100" r="92"/></clipPath>
+        </defs>
+        <circle cx="100" cy="100" r="92" fill="none" stroke="url(#g)" stroke-width="4"/>
+        <circle cx="100" cy="100" r="80" fill="none" stroke="url(#g)" stroke-width="1.5" opacity=".5"/>
+        <!-- castle keep -->
+        <g fill="url(#g)">
+          <rect x="72" y="74" width="13" height="14"/>
+          <rect x="93" y="74" width="14" height="14"/>
+          <rect x="115" y="74" width="13" height="14"/>
+          <rect x="72" y="86" width="56" height="52"/>
+        </g>
+        <!-- arched door (cut-out) -->
+        <path d="M90 138 L90 116 Q100 106 110 116 L110 138 Z" fill="#1b140c"/>
+        <!-- window slits -->
+        <rect x="80" y="98" width="5" height="11" rx="2" fill="#1b140c"/>
+        <rect x="115" y="98" width="5" height="11" rx="2" fill="#1b140c"/>
+        <!-- moving shine -->
+        <g clip-path="url(#coinClip)">
+          <rect class="shine" x="0" y="-20" width="46" height="240" fill="rgba(255,255,255,.5)"/>
+        </g>
+      </svg>
+
+      <h1 class="wordmark" id="wordmark">GULDBORG</h1>
+      <p class="tagline" id="tagline"></p>
+
+      <div class="cta-row">
+        <a href="#skatkammer" class="btn btn-gold">Smid en skilling i borgen</a>
+        <a href="#live" class="btn btn-ghost" id="liveCta">Se mig live</a>
+      </div>
+    </section>
+
+    <!-- TREASURY -->
+    <section class="block" id="skatkammer">
+      <div class="seal">
+        <h2>Borgens skatkammer</h2>
+        <span class="rule"></span>
+      </div>
+
+      <div class="treasury">
+        <p class="lead">Tak fordi du kigger med. Hver eneste skilling hjælper streamen videre — vælg et beløb herunder.</p>
+
+        <div class="chips" id="chips"></div>
+
+        <div class="custom-amt" id="customWrap">
+          <label class="field-label" for="customAmount">Eget beløb (kr)</label>
+          <input class="txt" type="number" min="1" id="customAmount" placeholder="fx 150" />
+        </div>
+
+        <div class="msg-field">
+          <label class="field-label" for="msg">Besked på stream (valgfri)</label>
+          <input class="txt" type="text" id="msg" maxlength="120" placeholder="Skriv en hilsen til Guldborg…" />
+        </div>
+
+        <div class="send-row">
+          <a href="#" class="btn btn-gold btn-send" id="donateBtn">Send via MobilePay</a>
+          <p class="mp-fallback" id="mpFallback"></p>
+          <div class="alt-pay" id="altPay"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOP -->
+    <section class="block" id="butik">
+      <div class="seal">
+        <h2>Borgens butik</h2>
+        <span class="rule"></span>
+      </div>
+      <a class="shop-card" id="shopCard" href="#" target="_blank" rel="noopener">
+        <div class="shop-text">
+          <span class="eyebrow">Mærch &amp; merchandise</span>
+          <h3>Bær borgens farver</h3>
+          <p>Vil du støtte på en anden måde? Tjek tøj og gear med Guldborg på — direkte i butikken.</p>
+        </div>
+        <span class="shop-go">Besøg butikken →</span>
+      </a>
+    </section>
+
+    <!-- LATEST VIDEO -->
+    <section class="block" id="live">
+      <div class="seal">
+        <h2>Nyeste video</h2>
+        <span class="rule"></span>
+      </div>
+      <div class="video-frame" id="videoWrap"></div>
+    </section>
+
+    <!-- SOCIALS -->
+    <section class="block">
+      <div class="seal">
+        <h2>Find mig her</h2>
+        <span class="rule"></span>
+      </div>
+      <div class="socials" id="socials"></div>
+    </section>
+
+    <footer class="foot">
+      <div class="mark">⚜ GULDBORG ⚜</div>
+      <div id="footYear"></div>
+    </footer>
+  </div>
+
+<script>
+  /* =========================================================
+     RET HER — alt du skal ændre står i denne ene CONFIG-boks
+     ========================================================= */
+  const CONFIG = {
+    navn: "GULDBORG",
+    tagline: "Dansk gaming og hygge. Smid en skilling i borgen og hold streamen kørende.",
+
+    erLive: false,                 // true når du er live -> pillen lyser
+    liveTekst: "Live nu",          // tekst når erLive = true
+    offlineTekst: "Offline · se seneste klip",
+
+    mobilepayNummer: "12 34 56 78", // DIT MobilePay-nummer
+
+    // valgfrie ekstra donationsknapper — sæt til "" for at skjule
+    paypal: "",                     // fx "https://paypal.me/guldborg"
+    kofi:   "",                     // fx "https://ko-fi.com/guldborg"
+
+    youtubeVideoId: "JPyHlExN07Q",  // ID'et fra din nyeste video (delen efter watch?v=)
+
+    // sociale links — sæt til "" for at skjule den enkelte
+    twitch:    "",                  // fx "https://twitch.tv/guldborg"
+    youtube:   "https://www.youtube.com/@Guldborg", // hans YouTube-kanal
+    discord:   "",                  // fx "https://discord.gg/xxxx"
+    tiktok:    "",                  // fx "https://tiktok.com/@guldborg"
+    instagram: "https://www.instagram.com/guldeborg/", // hans Instagram
+    kick:      "",                  // fx "https://kick.com/guldborg"
+
+    shop: "https://firstgrade.dk/collections/guldborg", // hans mærch-butik
+
+    beloeb: [10, 25, 50, 100]       // de hurtige beløbsknapper
+  };
+
+  /* ---------- intet behøver ændres herunder ---------- */
+  let valgtBeloeb = CONFIG.beloeb[0];
+  let egetValgt = false;
+
+  // wordmark + tagline
+  document.getElementById('tagline').textContent = CONFIG.tagline;
+  const wm = document.getElementById('wordmark');
+  wm.innerHTML = CONFIG.navn.split('').map((c,i)=>
+    `<span style="animation-delay:${i*0.06}s">${c}</span>`).join('');
+  document.querySelector('.brandmark').textContent = CONFIG.navn;
+  document.getElementById('footYear').textContent = '© ' + new Date().getFullYear() + ' ' + CONFIG.navn;
+
+  // live pill
+  const pill = document.getElementById('livePill');
+  if (CONFIG.erLive){
+    pill.classList.add('is-live');
+    document.getElementById('liveText').textContent = CONFIG.liveTekst;
+  } else {
+    document.getElementById('liveText').textContent = CONFIG.offlineTekst;
+  }
+
+  // beløbs-chips
+  const chips = document.getElementById('chips');
+  const customWrap = document.getElementById('customWrap');
+  const customInput = document.getElementById('customAmount');
+
+  function setActive(el){
+    [...chips.children].forEach(c=>c.classList.remove('active'));
+    if (el) el.classList.add('active');
+  }
+
+  CONFIG.beloeb.forEach((b,i)=>{
+    const chip = document.createElement('div');
+    chip.className = 'chip' + (i===0 ? ' active' : '');
+    chip.innerHTML = `<span class="amt">${b}</span><span class="cur">KR</span>`;
+    chip.onclick = ()=>{
+      egetValgt = false;
+      valgtBeloeb = b;
+      customWrap.classList.remove('show');
+      setActive(chip);
+      opdater();
+    };
+    chips.appendChild(chip);
+  });
+
+  // "eget beløb" chip
+  const egen = document.createElement('div');
+  egen.className = 'chip';
+  egen.innerHTML = `<span class="amt">+</span><span class="cur">EGET</span>`;
+  egen.onclick = ()=>{
+    egetValgt = true;
+    customWrap.classList.add('show');
+    setActive(egen);
+    customInput.focus();
+    valgtBeloeb = customInput.value || '';
+    opdater();
+  };
+  chips.appendChild(egen);
+
+  customInput.addEventListener('input', ()=>{
+    valgtBeloeb = customInput.value;
+    opdater();
+  });
+  document.getElementById('msg').addEventListener('input', opdater);
+
+  // donate-knap + fallback
+  const donateBtn = document.getElementById('donateBtn');
+  const fallback = document.getElementById('mpFallback');
+
+  function opdater(){
+    const nr = CONFIG.mobilepayNummer.replace(/\s+/g,'');
+    const beloeb = valgtBeloeb || '';
+    const beskedTekst = document.getElementById('msg').value || ('Skilling til ' + CONFIG.navn);
+    const besked = encodeURIComponent(beskedTekst);
+    donateBtn.href = `mobilepay://send?phone=${nr}&amount=${beloeb}&comment=${besked}`;
+    const visBeloeb = beloeb ? `${beloeb} kr` : 'dit beløb';
+    fallback.innerHTML = `Åbner ikke? Send <b>${visBeloeb}</b> til <b>${CONFIG.mobilepayNummer}</b> i MobilePay.`;
+  }
+  opdater();
+
+  // alternative betalingsknapper
+  const altPay = document.getElementById('altPay');
+  if (CONFIG.paypal){ altPay.innerHTML += `<a href="${CONFIG.paypal}" target="_blank" rel="noopener">PayPal</a>`; }
+  if (CONFIG.kofi){ altPay.innerHTML += `<a href="${CONFIG.kofi}" target="_blank" rel="noopener">Ko-fi</a>`; }
+
+  // video
+  const videoWrap = document.getElementById('videoWrap');
+  if (CONFIG.youtubeVideoId){
+    videoWrap.innerHTML =
+      `<iframe src="https://www.youtube.com/embed/${CONFIG.youtubeVideoId}"
+        title="Nyeste video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen></iframe>`;
+  } else {
+    videoWrap.innerHTML = `<div class="video-empty">Indsæt dit video-ID i CONFIG (youtubeVideoId), så vises din nyeste video her.</div>`;
+    document.getElementById('liveCta').textContent = 'Se seneste klip';
+  }
+
+  // butik
+  const shopSection = document.getElementById('butik');
+  if (CONFIG.shop){
+    document.getElementById('shopCard').href = CONFIG.shop;
+  } else {
+    shopSection.style.display = 'none';
+  }
+
+  // sociale links
+  const socialDefs = [
+    {key:'twitch',    nm:'Twitch',    hd:'Følg live'},
+    {key:'youtube',   nm:'YouTube',   hd:'Videoer'},
+    {key:'discord',   nm:'Discord',   hd:'Bliv en del af borgen'},
+    {key:'tiktok',    nm:'TikTok',    hd:'Klip'},
+    {key:'instagram', nm:'Instagram', hd:'Bag kulisserne'},
+    {key:'kick',      nm:'Kick',      hd:'Stream'}
+  ];
+  const socials = document.getElementById('socials');
+  let harSocial = false;
+  socialDefs.forEach(s=>{
+    if (CONFIG[s.key]){
+      harSocial = true;
+      socials.innerHTML +=
+        `<a class="social" href="${CONFIG[s.key]}" target="_blank" rel="noopener">
+           <span class="ic"></span>
+           <span><span class="nm">${s.nm}</span><br><span class="hd">${s.hd}</span></span>
+         </a>`;
+    }
+  });
+  if (!harSocial){
+    socials.innerHTML = `<div class="video-empty" style="grid-column:1/-1;border:1px solid var(--line);border-radius:14px">Tilføj dine links i CONFIG (twitch, youtube, discord …), så dukker de op her.</div>`;
+  }
+</script>
+</body>
+</html>
